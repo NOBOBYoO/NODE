@@ -7,7 +7,7 @@
 
   <p>
     <strong>Your whole network of settlements, in one place.</strong><br>
-    A fast in-game dashboard for Fallout 4 and Sim Settlements 2.
+    An in-game dashboard for your Fallout 4 settlements, built around Sim Settlements 2.
   </p>
 
   <p>
@@ -18,8 +18,9 @@
 
   <p>
     <a href="#overview">Overview</a> ·
-    <a href="#features">Features</a> ·
-    <a href="#sim-settlements-2-integration">SS2 Integration</a> ·
+    <a href="#key-features">Key features</a> ·
+    <a href="#nodelite">NODE.LITE</a> ·
+    <a href="#sim-settlements-2-integration-disclaimer">SS2 disclaimer</a> ·
     <a href="#requirements">Requirements</a> ·
     <a href="#installation">Installation</a> ·
     <a href="#support-and-troubleshooting">Support</a>
@@ -30,209 +31,230 @@
 
 ## Overview
 
-NODE is an in-game dashboard for managing Fallout 4 settlements. Every settlement, settler and supply line across the Commonwealth, Far Harbor and Nuka-World comes together in one place, so the whole network can be checked and managed from anywhere instead of going workbench to workbench.
+NODE is an in-game dashboard for your Fallout 4 settlements. Open it from anywhere and your whole network is in front of you: every settlement, every settler and every supply line across the Commonwealth, Far Harbor and Nuka-World, with what each one needs and the tools to look after it.
 
-Sim Settlements 2 is a big part of it, too: city plans, plots, leaders and building classes all sit right alongside the rest. NODE updates its information automatically while playing and saves it with each save, so the dashboard is ready the moment a save loads.
+It's built around Sim Settlements 2, so city plans, plots, leaders and services sit right beside the workshop numbers. But at heart NODE is a settlement tool: a place to see how every settlement is doing, spot the ones that need you, and take care of them without walking from workbench to workbench.
+
+NODE keeps itself up to date while you play and stores its data in your save, so it's ready the moment you load in.
 
 > [!NOTE]
-> NODE is still in early development. The network keeps growing, and community reports help shape its compatibility and stability.
+> NODE is still in early development, so malfunctions, errors and bugs are to be expected. Your feedback is always appreciated.
 
-## Features
+## Key features
 
-### 🌐 Network overview
+### 📡 Scans System
 
-- Every owned settlement, in one place. The Network table columns can be sorted in either direction.
-- Population, happiness, food, water, power, defense, and build budget can be compared side by side.
-- City leaders and other important settlement totals are included.
+The Scans System is what keeps NODE's information current, and it's built to stay out of your way.
 
-### 🏘️ Settlement overview
+- **Native.** NODE reads your settlements, settlers, plots and Sim Settlements 2 details in its own code, outside the game's script engine, so it adds almost nothing to the script load your other mods depend on.
+- **Smooth.** Work is spread over many frames in small steps, so checking even a large network doesn't stall the game.
+- **Event-driven.** Building, scrapping or moving objects, power changes, settlers being assigned, added, removed, transferred or killed, supply lines starting or ending, and Sim Settlements 2 changes to plots, city plans, levels and leaders all update that settlement within a second.
+- **Always current.** Every settlement is checked in full on a steady rhythm, then its Sim Settlements 2 details a moment later. **Update speed** sets how often:
 
-- Workshop totals for the selected settlement.
-- The active SS2 city plan, city level, leader, and leader traits.
-- Pollution, cleanliness, caravan reach, shared caps, and virtual resources.
-- SS2 plots by type, and the settlement's available local services.
+  | Update speed | NODE open | While playing |
+  | --- | --- | --- |
+  | **Fastest** (default) | every 5 s | every 30 s |
+  | Fast | every 15 s | every minute |
+  | Balanced | every 30 s | every 2 minutes |
+  | Light | every minute | every 5 minutes |
 
-### 🗺️ Network Map and supply lines
+- **Ready on load.** The dashboard's data is stored with each save, so it opens with that save's settlements straight away and refreshes them in the background.
+- **Safe.** If a Sim Settlements 2 update ever changes its scripts in a way NODE can't read, NODE notes it in its log and reads them the slower, older way for that session instead of showing wrong data.
+- Works on Old-Gen, Next-Gen and Anniversary Edition.
 
-- The **Network Map** shows every owned settlement on the world map (Commonwealth, Far Harbor and Nuka-World) with its population, status and supply lines. Selecting a settlement opens an info box with its key stats.
-- Far Harbor and Nuka-World appear as travel points with Pip-Boy-style icons once found, linked to the closest connected settlement; selecting one opens that region's map.
-- The **Supply Line Manager** assigns, changes and removes supply lines. Lines left behind when a provisioner dies or leaves are cleaned up automatically. Managing lines requires rank 1 of the **Local Leader** perk, as in the base game.
-- **Auto-Build Supply Lines** previews planned lines on the map, then builds them. The network grows from a hub, with one line from each settlement, and follows Logistics Station 2's settings when it is installed. By default it connects settlements that have no line; **Optimize network** plans the whole network again and only moves lines when the network gets clearly shorter. Duplicate and unlinked lines are repaired first and listed under **Line repairs**. **Link Far Harbor** and **Link Nuka-World** choose whether those regions join the network. Logistics Station 2 lines, Empire links and named settlers' lines are left alone. The preview lists settlers who would leave a job, with a **Keep job** option, and a summary lists new lines, provisioner sources and any settlement that can't be connected. A settlement's info box has **Set as hub** and **Connect**, the settler profile has **Keep off supply lines**, and **Settings > Network Map** sets the network style, which settlers may run lines, and **Auto-maintain**.
-- **IDEK's Logistics Station 2** compatibility: its lines are shown read-only and left untouched, they are read shortly after a save loads, and **Ask ILS2 to rebuild** has it rebuild its own lines while the map follows along.
-- A **Sim Settlements 2 Empire** layer shows Empire links and each settlement's Empire role once the save has an Empire.
+### 🌐 Network
 
-### 🔔 Notifications
+Every settlement you own, in one list.
 
-- Alerts on the status pill, an **Alerts** drawer with the last 100 events grouped by day, and an on-screen ticker while the dashboard is closed.
-- Covers new settlements, city level-ups and leaders, plot construction and improvements, supply lines, scans, attacks and lost settlements, and settlers. Each type can be switched off under **Settings > Notifications**.
+- Population, happiness, food, water, power, defense, build budget and city leader, side by side.
+- Sort any column in either direction to find the settlements that need attention.
+- Network-wide totals at a glance.
 
-### 🧱 Plots and Plot Profile
+### 🏘️ Settlement Overview
 
-- The **Plots** tab lists every SS2 plot in a settlement, with its type, name (building plan), owner, occupants (current and max), level, and size.
-- Selecting a plot opens its **Plot Profile**: a preview of the plot's stage model, its occupants and their status, building plan progress, power, operating costs, and benefits and penalties with readable resource names.
-- When the current stage's model can't be shown, another stage's model is used instead, or **Model Not Available**.
-- While another settler action is still running, the plot's last known details show right away with a notice.
-- Occupant names open their settler profile, and closing it returns to the plot.
-- **Assign / Reassign** a settler from the same settlement. The picker highlights the SPECIAL stats SS2 uses for that building class and lists the best fit first. On full plots it offers to replace an occupant.
-- **Refresh plot**, set its **Upgrade mode** (settlement default, automatic, or manual), or open SS2's **plot menu** or **building plan selector**. Demolish and scrap stay in SS2's own menu.
+One settlement, in full.
 
-### 👥 Population and resident management
+- Workshop totals: population, happiness, food, water, power, defense, beds and build budget.
+- Sim Settlements 2 city plan and level, city leader and traits.
+- Pollution and cleanliness, plots by type, and service coverage (clinic, hospital, sanitation, cemetery, communications, caravan).
+- Caravan reach, shared caps, virtual storage and material categories.
 
-- Residents who count toward the settlement population, including humans, robots, dogs, and compatible modded actors.
-- Livestock, defenses, and workshop equipment stay out of the population list.
-- SPECIAL stats, resident type, sickness, Home, Job, and Hobby for each resident.
-- Exact SS2 building-plan names when a resident is assigned to a plot.
-- Vanilla beds, crops, shops, provisioner work, and other supported assignments when no SS2 plot applies.
-- Filters for residents with no home, unemployed residents, and provisioners.
-- Selecting a resident opens the centered **settler profile**:
-  - **Info**: type, settlement, role, and bed, with a warning for a settler with no bed or no home.
-  - **S.P.E.C.I.A.L.** with Skilled, Gifted, and Savant ranks.
-  - **Home**, **Job**, and **Hobby** rows. A plot assignment opens its Plot Profile, and **Assign** opens a plot picker grouped by the assignments SS2 allows on each plot. Full plots can be picked, with a choice of who to replace. The list shows each plot's Building Class and Level, and the stat a hobby plot trains. Settlers Sim Settlements 2 won't allow on a plot are greyed out, with the stat they're missing.
-  - **Flags**: Commandable, Allow Move, and Allow Caravan.
-  - **Actions**: Unassign bed, Unassign job, Unassign hobby, Move to Player, and Transfer to another settlement. Transfer uses a settlement list and a confirm step. While a transfer is in progress the profile stays locked, with transferring and verifying status, until the transfer has been confirmed. Settlers with **Allow Move** turned off can't be transferred; **Move to Player** still works.
-  - A **Status** section (health, vigor rating, rads, and ailments), shown once SS2's advanced settler functions are unlocked.
-- Settler changes wait in a short queue and report a failure if they can't run, instead of being dropped.
+**Population.** Every resident who counts toward the settlement's population, including robots, dogs and compatible modded actors, with SPECIAL, type, sickness, and their home, job and hobby (exact building-plan names on Sim Settlements 2 plots). Filters show residents with no home, the unemployed and provisioners. Children are listed with everyone else, and can be given a home or a hobby, never a job or a supply line.
 
-### ⚙️ Settings and quality of life
+**Settler profile.** Select a resident to open it:
 
-- Press **Home** to open NODE and **Esc** to close it.
-- Holding **N** for 3 seconds opens NODE even if the open key is taken by another mod, and a notice appears when that seems to be the case.
-- The open key can be rebound from the in-game Settings page.
-- The NODE theme or an alternate color theme can be chosen in Settings.
-- The whole dashboard can be scaled from Settings to fit the screen.
-- The **Settlers Re-Naming System** gives generic settlers first names and surnames. Unique named people are left alone, unnamed **Worker** settlers are included, and settlers named by other mods through quests keep their names. Each save keeps its own record of renamed settlers.
-- With Nobody's Leaders 3 installed, the **Nobody's Leaders 3 compatibility** setting (on by default) leaves the names it gives settlers alone.
-- The **Status Indicator** is a compact pill at the top of the menu for following background work. Selecting it shows details on settlement updates, Sim Settlements updates, recent activity, and any wait on a settler change. It only redraws when something changes, and the **Status Indicator** setting hides it while background updates keep running.
-- Background refresh timing can be adjusted under **Settings → Systems → Scans System → Advanced**: native settlement audits every **120 seconds** and SS2 details every **180 seconds** by default, on separate schedules. Settings still on the old 30-second audit default move to 120 seconds once.
-- Interface animation can be reduced for smoother use on large settlement networks.
-- NODE appears in the Prisma Dock on the ESC menu.
-- Settings are grouped into collapsible cards with jump buttons.
-- The compass, crosshair and other on-screen elements are hidden while the dashboard is open.
-- The optional **Console** page (turned on in Settings) shows versions, scan health and a filterable, searchable log.
+- **Info**: type, settlement, role and bed, with a warning when a settler has no bed or no home.
+- **S.P.E.C.I.A.L.** with Skilled, Gifted and Savant ranks.
+- **Home**, **Job** and **Hobby**: open the plot, or **Assign** / **Change** from a list of the settlement's plots, grouped by what Sim Settlements 2 allows on each. The list shows Building Class, level, and the stat a hobby plot trains; settlers Sim Settlements 2 won't allow on a plot are greyed out with the stat they're missing. A settler given a new job leaves their old one, just as in the game.
+- **Flags**: Commandable, Allow Move, Allow Caravan, and **Keep off supply lines**.
+- **Actions**: unassign a bed, job or hobby, **Move to Player**, or **Transfer** to another settlement, with a confirm step and progress until the move is verified.
+- A **Status** section with health, vigor, rads and ailments, once Sim Settlements 2's advanced settler functions are unlocked.
 
-### 🐞 Bug reports and data export
+**Plots.** Every Sim Settlements 2 plot in the settlement, with type, building plan, owner, occupants, Building Class, size and level. Select one for its **Plot Profile**:
 
-- **Report a bug** (Console page and Settings) builds a report with versions, loaded F4SE plugins, key mods, settlement and supply line status, recent scans, settings, recent Console lines and the end of `NODE.log`. **Copy** puts it on the clipboard and **Save to file** writes it to `Documents/My Games/Fallout4/NODE/reports`.
-- **Export Data**: **Export now** and optional **Auto-export on save** write settlements, settlers, plots and supply lines to JSON and CSV under `Documents/My Games/Fallout4/NODE/export`.
+- A preview of the building, its occupants and their status, plan progress, power, operating costs, and benefits and penalties in plain words.
+- **Assign / Reassign** a settler, with the best SPECIAL fit listed first and a choice of who to replace on full plots.
+- Set the **Upgrade mode**, refresh the plot, or open Sim Settlements 2's own plot menu or building plan selector.
 
-## Sim Settlements 2 integration
+### 🗺️ Network Map
 
-NODE builds on what Sim Settlements 2 already offers. It reads SS2's data, like plots, building classes, leaders and city plans, through the functions SS2 provides, and never changes or replaces any of SS2's own code or features. The goal isn't to stand in for SS2, just to give it a clearer, more informative view.
+Your settlements on the world map, with their population, status and supply lines.
 
-NODE isn't affiliated with or endorsed by the Sim Settlements 2 team. The building-class icons come from SS2's own assets, and all credit for them goes to the SS2 Team members who made them.
+- The Commonwealth, Far Harbor and Nuka-World each have their own map, linked by travel points once you've visited the region.
+- Select a settlement for its key numbers and supply lines: **Pin**, change or remove a line, **Assign provisioner**, **Connect**, or **Set as Capital Settlement**.
+- Two layers: **Supply lines** and, once your Empire is unlocked, **SS2 Empire** with your Empire's links and each settlement's role.
 
-When the information is available, NODE shows:
+**Supply Lines Manager.** Everything for building and keeping a clean supply network, with a preview and a confirmation before anything changes:
 
-- Applied city plans and city levels.
-- City leaders and their major, minor, and weakness traits.
-- Residential, agricultural, industrial, martial, municipal, commercial, and recreational plot totals.
-- Exact building-plan names for resident Home, Job, and Hobby assignments.
-- Every plot's building plan, owner, occupants, level, and size, plus the Plot Profile details and actions listed above.
-- The settler profile's Status section, shown once SS2's advanced settler functions are unlocked.
-- Pollution and cleanliness.
-- Clinic, hospital, sanitation, cemetery, communications, and caravan service coverage.
-- Caravan reach, shared caps, virtual storage, and material categories.
+- **Plan network** lays out the network from your **Capital Settlement** (Sim Settlements 2's capital city by default, or any settlement you choose), linking each settlement to its nearest neighbour, then finds someone to run each line. **Current** and **Preview** show the network as it is now and as it will be.
+  - **Re-plan every line** plans the whole network again; without it, only settlements with no line are connected.
+  - **Move spare provisioners where needed** sends unneeded provisioners to settlements that have nobody free.
+  - **Link Far Harbor To The Network** and **Link Nuka-World To The Network** choose whether those regions join or keep their own network.
+  - A plan takes at most two new provisioners from any one settlement. **Keep job** and **Keep here** keep chosen settlers where they are. Only settlers with **Allow Move** on are moved, and named settlers never are. Lines nobody can run are listed with the reason.
+- **Clear lines** takes provisioners off their lines so a network can be planned from scratch, keeping Logistics Station 2 lines, Nuka-World tribute lines, pinned lines and Empire links.
+- **Check lines** fixes lines that run but aren't linked, duplicate lines, lines that close a loop, and leftover lines the Pip-Boy still shows.
+- **IDEK's Logistics Station 2**: its lines are shown and never touched, and **Ask ILS2 to rebuild** has it rebuild its own. NODE watches its lines, and when they change, sends home provisioners whose lines have become duplicates or close a loop.
+- **Settings → Network Map** sets the network style, which settlers may run lines (robots, named settlers, settlers with jobs) and **Auto-maintain**, which connects settlements that lose their line.
+- Managing lines needs rank 1 of the **Local Leader** perk, as in the game.
+
+### 🏷️ Settlers Re-Naming System
+
+- Generic settlers get real first and last names. Unnamed **Worker** settlers are included, and **Rename faction and group members** extends it to groups such as the Minutemen and the Nuka-World gangs.
+- Named characters, and settlers other mods name through their quests, keep their names.
+- With **Nobody's Leaders 3** installed, the names it gives settlers are left alone.
+- Each save keeps its own record of names, so turning renaming off restores the right names for that save.
+
+### ⚙️ Settings
+
+- **Open key**: press **Home** to open NODE and **Esc** to close it. The key can be rebound, and holding **N** for 3 seconds opens NODE even if another mod has taken the key. NODE is also in the Prisma Dock on the Esc menu.
+- **Interface**: color themes, interface scale, reduced animations, background logo and scan lines, and the **Status Indicator**, a small pill showing NODE's background work.
+- **Notifications**: alerts on the status pill, an **Alerts** drawer with recent events, and an on-screen ticker while the dashboard is closed. They cover new settlements, city levels and leaders, plot construction and upgrades, supply lines, attacks and lost settlements, and settlers. Each type can be switched off.
+- **Network Map** and **Settlers** options for supply lines and renaming.
+- **Scans & Performance**: **Update speed**, **Pause scans**, and extra timing options.
+- **Export Data**: **Export now** or **Auto-export on save** writes settlements, settlers, plots and supply lines to JSON and CSV under `Documents/My Games/Fallout4/NODE/export`.
+- **Debug**: an optional **Console** page with versions, scan health and a searchable log, and **Report a bug** (see below).
+
+## NODE.LITE
+
+Playing without Sim Settlements 2, or looking for something lighter? **NODE.LITE** is NODE's lightweight edition for vanilla and lightly modded settlements.
+
+| | **NODE** | **NODE.LITE** |
+| --- | --- | --- |
+| Best for | Sim Settlements 2 settlements | Vanilla and lightly modded settlements |
+| Needs | Sim Settlements 2 and Workshop Framework | Neither (Workshop Framework optional) |
+| Includes | Everything on this page | The network list, settlement and resident details with the settler profile, the Network Map with supply lines, and settler renaming |
+| Leaves out | — | Everything Sim Settlements 2 adds: city plans, leaders, services, plots and Plot Profiles, and the Empire layer |
+
+> [!IMPORTANT]
+> Install only one of them: NODE or NODE.LITE.
+
+[![NODE.LITE on Nexus Mods](https://img.shields.io/badge/NODE.LITE-NEXUS_MODS-78E89A?style=for-the-badge&labelColor=123C30)](https://www.nexusmods.com/fallout4/mods/108926)
+[![NODE.LITE on GitHub](https://img.shields.io/badge/NODE.LITE-GITHUB-2E8F79?style=for-the-badge&labelColor=030806&logo=github&logoColor=D8F5D5)](https://github.com/NOBOBYoO/NODE-LITE)
+
+## Sim Settlements 2 integration disclaimer
+
+NODE is built around Sim Settlements 2, and I want to be clear about how it uses it.
+
+NODE mostly reads. It shows data Sim Settlements 2 already keeps:
+
+- Plots: their type, building plan, building class, level, occupants, power, costs, and benefits and penalties.
+- City plans and levels, and city leaders with their traits.
+- Services such as clinics, hospitals, sanitation, cemeteries and communications.
+- Caravan reach, shared caps, virtual storage and materials.
+- Settler status (health, vigor, rads and ailments) and plot assignments.
+- Your Empire: its links, its capital city and each settlement's role.
+
+When you do something from NODE, like assigning a settler to a plot, setting a plot's upgrade mode or opening a plot's menu, it uses the functions Sim Settlements 2 already provides, the same way Sim Settlements 2 does it in game. NODE never changes or replaces any Sim Settlements 2 script or feature.
+
+NODE also shows Sim Settlements 2's own building-class and service icons, so what you see matches what you know from the game.
+
+NODE is not affiliated with or endorsed by the Sim Settlements 2 team. All credit for Sim Settlements 2, its systems and its art goes to kinggath and the Sim Settlements 2 team.
 
 ## Requirements
 
-Install the dependency intended for the Fallout 4 runtime in use. Use the Old-Gen, Next-Gen, or Anniversary-compatible file offered by each dependency author where it applies.
+Install each dependency in the version made for your game. Use the Old-Gen, Next-Gen or Anniversary file offered by each dependency's author where it applies.
 
 ### 🎮 Fallout 4
 
 [![Supported Fallout 4 versions](https://img.shields.io/badge/FALLOUT_4-1.10.163_%7C_1.10.984_%7C_1.11.191%2B-78E89A?style=for-the-badge&labelColor=123C30&logo=steam&logoColor=D8F5D5)](https://store.steampowered.com/app/377160/Fallout_4/)
 
-Supported runtimes: **1.10.163** (Old-Gen), **1.10.984** (Next-Gen), and **1.11.191 or newer** (Anniversary Edition).
+Supported versions: **1.10.163** (Old-Gen), **1.10.984** (Next-Gen), and **1.11.191 or newer** (Anniversary Edition).
 
 ### 🧩 Fallout 4 Script Extender
 
 [![F4SE requirement](https://img.shields.io/badge/F4SE-MATCH_YOUR_GAME_VERSION-78E89A?style=for-the-badge&labelColor=123C30)](https://f4se.silverlock.org/)
 
-Install the F4SE build made for the exact Fallout 4 runtime in use, and always launch the game through F4SE.
+Install the F4SE build made for your exact Fallout 4 version.
 
 ### 📚 Address Library for F4SE Plugins
 
 [![Address Library requirement](https://img.shields.io/badge/ADDRESS_LIBRARY-MATCH_YOUR_GAME_VERSION-78E89A?style=for-the-badge&labelColor=123C30)](https://www.nexusmods.com/fallout4/mods/47327)
 
-Choose the Address Library package that matches the Old-Gen, Next-Gen, or Anniversary runtime.
+Choose the Address Library package for your Old-Gen, Next-Gen or Anniversary game.
 
 ### 🖥️ PrismaUI F4
 
-[![PrismaUI F4 version](https://img.shields.io/badge/PRISMAUI_F4-2.1.1-E7A83A?style=for-the-badge&labelColor=123C30)](https://www.nexusmods.com/fallout4/mods/105454)
+[![PrismaUI F4 version](https://img.shields.io/badge/PRISMAUI_F4-2.1.1%2B-E7A83A?style=for-the-badge&labelColor=123C30)](https://www.nexusmods.com/fallout4/mods/105454)
 
-NODE currently targets **PrismaUI F4 2.1.1**.
+NODE needs **PrismaUI F4 2.1.1 or newer**.
 
 ### 🛠️ Workshop Framework
 
 [![Workshop Framework version](https://img.shields.io/badge/WORKSHOP_FRAMEWORK-2.5.0%2B-2E8F79?style=for-the-badge&labelColor=123C30)](https://www.nexusmods.com/fallout4/mods/35004)
 
-Use **Workshop Framework 2.5.0 or newer**, including the author-provided Old-Gen replacer when the runtime needs it.
+Use **Workshop Framework 2.5.0 or newer**, including the author's Old-Gen replacer when your game needs it.
 
 ### 🏙️ Sim Settlements 2
 
 [![Sim Settlements 2 version](https://img.shields.io/badge/SIM_SETTLEMENTS_2-3.6.0%2B-2E8F79?style=for-the-badge&labelColor=123C30)](https://www.nexusmods.com/fallout4/mods/47976)
 
-Use **Sim Settlements 2 3.6.0 or newer**. The base SS2 installation or the corresponding All Chapters Pack is supported.
+Use **Sim Settlements 2 3.6.0 or newer**. The base installation or the All Chapters Pack both work.
 
 > [!IMPORTANT]
-> **NODE requires PrismaUI F4 2.1.1.**
->
-> **`NODE.esp` is required and must be enabled.** It provides the companion quest used for SS2 settlement details and supported resident-management controls.
+> **`NODE.esp` is required and must be enabled.** It provides the small companion quest NODE uses for Sim Settlements 2 details and settler actions.
 
 Optional: **IDEK's Logistics Station 2** and **Nobody's Leaders 3** are detected automatically when installed.
 
 ## Installation
 
-### Mod Organizer 2 or Vortex — recommended
+### Mod Organizer 2 or Vortex (recommended)
 
-1. Install the required dependencies listed above for the game version in use.
+1. Install the requirements above for your game version.
 2. Download NODE from [Nexus Mods](https://www.nexusmods.com/fallout4/mods/107925) or the [GitHub Releases page](https://github.com/NOBOBYoO/NODE/releases).
 3. Install the archive with Mod Organizer 2 or Vortex.
-4. Confirm that **`NODE.esp`** is enabled in the load order.
-5. Launch Fallout 4 through **F4SE**.
-6. Load a save and press **Home** to open NODE.
+4. Make sure **`NODE.esp`** is enabled.
+5. Load a save and press **Home** to open NODE.
 
 ### Manual installation
 
 1. Install all requirements first.
-2. Open the NODE archive and copy its **`Data`** folder into the Fallout 4 installation folder.
-3. Allow the NODE files to merge into the game's existing **`Data`** folder. Do not create a second `Data\Data` folder.
+2. Open the NODE archive and copy its **`Data`** folder into the Fallout 4 folder.
+3. Let the NODE files merge into the game's existing **`Data`** folder. Don't create a second `Data\Data` folder.
 4. Enable **`NODE.esp`** with a plugin manager.
-5. Launch Fallout 4 through F4SE and press **Home** in-game.
+5. Load a save and press **Home**.
 
 ### Updating NODE
 
-Install the new version over the existing NODE installation and allow your mod manager to replace the older packaged files.
+Install the new version over the old one and let your mod manager replace the older files.
 
-**NODE requires PrismaUI F4 2.1.1.**
-
-`NODE.ini` is created automatically on first launch and is **not shipped in release archives**. Updating NODE therefore does not replace existing preferences; newly introduced settings are added only when missing.
-
-## Using NODE
-
-1. Press **Home** while in-game to open the dashboard.
-2. Use **Network Overview** to compare all owned settlements.
-3. Use **Settlement Overview** to inspect one settlement in detail.
-4. Open the **Population** tab to review residents, and select one to open their settler profile.
-5. Open the **Plots** tab to review SS2 plots, and select one to open its Plot Profile.
-6. Open the **Network Map** to see settlements and supply lines, manage lines, or run **Auto-Build Supply Lines**.
-7. Use **Settings** to change the open key, theme, Interface scale, settler renaming, notifications, data export, refresh timing, motion, Status Indicator, and Console.
-8. Press **Esc** to close NODE.
-
-NODE begins building its settlement information after the game is ready. Large or heavily modded saves can take longer to complete their first network-wide update, but already prepared settlement information remains available as newer results arrive.
+`NODE.ini` is created on first launch and isn't included in the download, so updating keeps your settings. New settings are added when they're missing.
 
 ## Support and troubleshooting
 
-- **Missing SS2 details:** Check that `NODE.esp`, Workshop Framework, and Sim Settlements 2 are enabled, and that their versions match the game runtime.
-- **NODE does not open:** Check that Fallout 4 was launched through F4SE and that PrismaUI F4 **2.1.1** is installed.
-- **Interface hitching:** On a large save, enable **Reduce Animations**, or raise **Native settlement audit** and **SS2 detail refresh** under **Settings → Systems → Scans System → Advanced**.
-- **Log location:** `Documents\My Games\Fallout4\F4SE\NODE.log`.
+Found a bug? A good report helps me fix it quickly. Please include:
 
-When reporting a problem, use **Report a bug** (Console page or Settings) and save the report. It includes the game, F4SE and NODE versions, loaded plugins and the end of `NODE.log`. Please attach it together with:
+- **NODE's bug report.** Press **Report a bug** (in Settings, or on the Console page), then **Save to file**. It's saved in `Documents\My Games\Fallout4\NODE\reports`, and it already contains your game, F4SE and NODE versions, loaded plugins, key mods, settlement and supply line status, recent scans, your settings and the end of `NODE.log`.
+- **The logs.** `NODE.log`, `f4se.log` and `PrismaUI_F4.log` from `Documents\My Games\Fallout4\F4SE`. They're replaced each time the game starts, so copy them before launching again.
+- **Your setup.** Your game version (Old-Gen, Next-Gen or Anniversary) and your load order.
+- **What happened.** What you did, what you expected, the settlement involved, and the steps to make it happen again. A screenshot helps.
 
-- `f4se.log` and `PrismaUI_F4.log`.
-- The affected settlement and clear reproduction steps, when applicable.
+Please report it in the **Bugs** tab of the [NODE Nexus Mods page](https://www.nexusmods.com/fallout4/mods/107925).
 
-Please report issues through the [NODE Nexus Mods page](https://www.nexusmods.com/fallout4/mods/107925).
+Common issues:
+
+- **NODE doesn't open:** check that PrismaUI F4 2.1.1 or newer is installed for your game version.
+- **Sim Settlements 2 details are missing:** check that `NODE.esp`, Workshop Framework and Sim Settlements 2 are enabled, and that they match your game version.
+- **Hitching on a large save:** turn on **Reduce animations**, or choose a slower **Update speed** under **Settings → Scans & Performance**.
 
 ## AI usage disclosure
 
