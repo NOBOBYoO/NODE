@@ -56,6 +56,7 @@
 - Fixed children being offered for job plots. Children can still get a home or a hobby.
 - Fixed the **Transfer** list still showing above the settler profile after the profile was closed with the list open.
 - The **Caravan Network** card now follows Sim Settlements 2's Resource Complexity setting. On Simple it shows caps and Scrap instead of reading 0 everywhere.
+- Fixed the **City Plan** card showing **No City Plan**, or a flickering placeholder, instead of the settlement's city plan.
 
 ## [0.9.1] - 2026-11-24
 
