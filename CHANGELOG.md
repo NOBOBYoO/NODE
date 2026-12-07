@@ -1,5 +1,62 @@
 # Changelog
 
+## [0.10.0] - 2026-12-07
+
+### 📡 Scans System
+
+- Reworked the whole scan system. Over 90% of the Papyrus work behind scans now runs natively, which makes scans much faster, improves overall performance, and removes most of the stutter scans used to cause.
+- This rework also makes loading a save much faster. Settlement details are ready within seconds instead of minutes.
+- Settlements now update as soon as something changes in them: building, settlers, power, supply lines, and Sim Settlements 2 plots and city plans.
+- Added **Update speed** to **Settings → Scans & Performance**. **Fastest** (the default) checks every settlement every 5 seconds with NODE open and every 30 seconds while playing. **Fast**, **Balanced** and **Light** check less often.
+- Fixed large settlements not being fully read. The old system had a hard cap on how many objects it could read in one settlement; there is no cap now.
+
+### 🚚 Supply Lines Manager
+
+- **Auto-Build Supply Lines** is now the **Supply Lines Manager**, opened from the Network Map header. It has three tools:
+  - **Plan network** builds a new network, or improves the current one.
+  - **Clear lines** removes supply lines so a network can be planned from scratch. Logistics Station 2 lines, Nuka-World tribute lines, pinned lines and Empire links stay.
+  - **Check lines** fixes lines that run but aren't linked, duplicate lines, and leftover lines the Pip-Boy still shows. A badge on the launcher shows how many it found.
+- Plan network now lays out the network first, linking each settlement to its nearest neighbour outward from the Capital Settlement, and then finds someone to run each line. The network no longer stretches into long lines across the map.
+- Added **Capital Settlement**, the settlement the network grows from. It's Sim Settlements 2's capital city by default. Any settlement can be chosen in Plan network, or with **Set as Capital Settlement** in a settlement's info box. **Network style**'s **Hub** option is now **Capital Settlement**.
+- Added Plan network options, each with a **?** that explains it:
+  - **Re-plan every line**, which replaces **Optimize network**;
+  - **Move spare provisioners where needed**;
+  - **Link Far Harbor To The Network** and **Link Nuka-World To The Network**.
+- Added **Current** and **Preview** buttons that show the network as it is now, or as it will be after the plan.
+- Added **Keep here**, which keeps a provisioner where they live when the plan would move them, like **Keep job**. Only settlers with **Allow Move** on are ever moved, and named settlers never are.
+- Added **Pin** to each provisioner's line in a settlement's info box. Plan network, Clear lines and Check lines leave pinned lines as they are.
+- A plan now takes at most two new provisioners from any one settlement. A line nobody can run is listed as **nobody free**, with the reason.
+- Added a confirmation before changes are applied, listing everything that will change. If something changes in the game while a preview is open, **Apply** becomes **Re-plan**.
+- **Check lines** now also finds lines that close a loop, where the two settlements are already joined by other lines, and sends their provisioner home.
+- With Logistics Station 2 installed, NODE now watches its lines. When they change, NODE sends home provisioners whose lines duplicate another line or close a loop. Pinned lines stay.
+- Fixed Auto-Build being able to put every settler of one settlement on supply lines.
+- Fixed the Pip-Boy showing old supply lines NODE no longer listed. Check lines and Clear lines now remove them.
+
+### ✨ Additions
+
+- Added **Supply lines** and **SS2 Empire** layers to the Network Map. The Empire layer appears once the Empire is unlocked, or when Empire links exist.
+
+### 🔄 Changes
+
+- Fallout 4 1.10.163 now runs NODE exactly like newer versions of the game. Every feature works the same on all supported versions.
+- Settlements on Fallout 4 1.10.163 now update as quickly as on newer versions, and **Settlements per step** and **Changed settlement delay** in **Settings → Scans & Performance** now apply there too.
+- Far Harbor and Nuka-World travel points now show on the Commonwealth map only once the region has been visited.
+- The zoom buttons moved to the bottom-right corner of the map.
+- The **Caravan Network** card's supply line warning is now a tint on the card with a tooltip, so it no longer pushes the card's content out of view on smaller screens.
+
+### 🗑️ Removals
+
+- Removed the **Totals refresh**, **Full settlement check** and **Sim Settlements 2 details** timing options. **Update speed** replaces them.
+
+### 🛠️ Fixes
+
+- Fixed the plot **construction started** and **upgraded** notifications never appearing.
+- Fixed assigning a settler to a plot from NODE leaving them on their previous plot of the same kind, so they could hold two jobs. NODE now frees the old plot the same way Sim Settlements 2 does in game.
+- Fixed the buttons at the bottom of a settlement's box on the Network Map cutting their names short. The full names now show, on more than one row when needed.
+- Fixed children being offered for job plots. Children can still get a home or a hobby.
+- Fixed the **Transfer** list still showing above the settler profile after the profile was closed with the list open.
+- The **Caravan Network** card now follows Sim Settlements 2's Resource Complexity setting. On Simple it shows caps and Scrap instead of reading 0 everywhere.
+
 ## [0.9.1] - 2026-11-24
 
 ### 🛠️ Fixes
