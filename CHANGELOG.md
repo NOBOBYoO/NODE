@@ -2,6 +2,10 @@
 
 ## [0.10.1] - Unreleased
 
+### 🌿 Quality of Life
+
+- The City Leader card now shows **No Traits** when the leader has none.
+
 ### 🛠️ Fixes
 
 - A background task that failed could run again every frame and freeze the game, for example after crossing into a new area. It now pauses and is reported in the log.
