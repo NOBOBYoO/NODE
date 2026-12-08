@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.10.1] - Unreleased
+
+### 🛠️ Fixes
+
+- A background task that failed could run again every frame and freeze the game, for example after crossing into a new area. It now pauses and is reported in the log.
+- Fixed settlements never updating, and the game freezing, when the load order contains a broken object left behind by a removed mod. NODE now skips it.
+
+### 👊 Special Thanks
+
+Thanks to [Kalergi](https://www.nexusmods.com/profile/Kalergi?gameId=1151) for reporting the freeze and testing the fix.
+
 ## [0.10.0] - 2026-12-07
 
 ### 📡 Scans System
