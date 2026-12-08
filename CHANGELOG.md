@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.10.1] - Unreleased
+## [0.10.1] - 2026-12-08
 
 ### 🌿 Quality of Life
 
@@ -10,6 +10,7 @@
 
 - A background task that failed could run again every frame and freeze the game, for example after crossing into a new area. It now pauses and is reported in the log.
 - Fixed settlements never updating, and the game freezing, when the load order contains a broken object left behind by a removed mod. NODE now skips it.
+- Fixed notifications never appearing. The on-screen ticker, the **Alerts** drawer and the notification settings were missing from the download.
 
 ### 👊 Special Thanks
 
