@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.10.2] - 2026-12-13
+
+### ✨ Additions
+
+- Added tags to the map info box: **SS2 Capital City**, **NODE Capital**, **Command Post**, **Outpost**, **Vassal**, **Most Populated**, **Needs Food**, **Needs Water**, **Needs Power**, **Needs Defense**, **Needs Beds** and **Unhappy**. **NODE Capital** shows only when the Capital Settlement is not Sim Settlements 2's capital city. **Learn more about settlement tags** on the Network Map explains each one.
+- Added **Location** beside the settlement name in **Settlement Overview**. It shows the region the settlement is in, such as the Commonwealth or Far Harbor, with its capital, Command Post, Outpost or Vassal tag.
+- Added **Recent Events** to **Settlement Overview**, with the last three alerts for that settlement. **All alerts** opens the full list.
+- Added the game time and the local time, each with its date, to the top-left corner.
+- Added **Festive animations** to Settings. It turns NODE's holiday decorations and effects on or off, separately from **Reduce animations**.
+
+### 🔄 Changes
+
+- Added better detection and compatibility for settlements added by mods:
+  - Settlements from mods installed on an existing save are now found, the same way Workshop Framework and Sim Settlements 2 find them.
+  - Settlements whose author set no build limit are now listed.
+  - Interior settlements and settlements in a mod's own worldspace now appear on the Network Map and in the Supply Lines Manager.
+
+### 🛠️ Fixes
+
+- Fixed renamed Minutemen settlers getting a new name every time a settlement updated. A settler named once now keeps that name.
+
+### 👊 Special Thanks
+
+Thanks to [eatonm123](https://www.nexusmods.com/profile/eatonm123?gameId=1151) for testing settlements added by mods and reporting Minutemen settlers changing names.
+
 ## [0.10.1] - 2026-12-08
 
 ### 🌿 Quality of Life
