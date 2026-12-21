@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.11.0] - 2026-12-21
+
+### ✨ Additions
+
+- Added **Satellite** maps for the Commonwealth, Far Harbor and Nuka-World. NODE builds each map once in the background and shows the **Classic** map with a progress bar until it’s ready.
+
+### 🔄 Changes
+
+- Rebuilt NODE’s entire interface in **RmlUi**, improving overall performance and responsiveness. Settler stat changes, assignments and transfers are now significantly faster.
+- Improved the seasonal animations and Easter eggs.
+
+### 🗑️ Removals
+
+- **PrismaUI F4** is no longer a hard requirement for NODE.
+
+### 🌿 Quality of Life
+
+- In **Plot Profile**, grab and drag the **Model Preview** to rotate the building. Automatic rotation resumes on release.
+
 ## [0.10.2] - 2026-12-13
 
 ### ✨ Additions
