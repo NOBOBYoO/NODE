@@ -100,7 +100,7 @@ Your settlements on the world map, with their population, status and supply line
 
 - Choose **Satellite** or **Classic** under **Settings → Network Map → Map style**. Satellite is the default.
 - After you load a save or start a new game, NODE builds missing satellite maps in the background from the installed game files. The **Classic** map stays usable with a progress bar until each region is ready.
-- NODE reuses completed maps across saves and game sessions. The terrain is fixed, so buildings you place in a save won't appear in the imagery. Settlement markers, population and supply lines still update as you play.
+- Each Fallout 4 installation builds its own maps and reuses them across saves and game sessions. The terrain is fixed, so buildings you place in a save won't appear in the imagery. Settlement markers, population and supply lines still update as you play.
 - Far Harbor and Nuka-World appear after you visit them with the corresponding DLC installed.
 - Select a settlement to see its tags, resources and provisioners. Pin, change or remove a line, assign a provisioner, connect an isolated settlement or choose a capital.
 - Switch between **Supply lines** and **SS2 Empire** to see trade routes or Empire links and roles once the Empire is unlocked.
@@ -251,7 +251,7 @@ Please report it in the **Bugs** tab of the [NODE Nexus Mods page](https://www.n
 Common issues:
 
 - **NODE won't open?** Launch Fallout 4 through F4SE and check that F4SE and Address Library match the game version. Try holding **N** for 3 seconds. If the dashboard still won't open, check that `Data\F4SE\Plugins\NODE.dll` and `Data\F4SE\Plugins\NODE\ui\Node.rml` are both installed.
-- **Satellite unavailable?** The Classic map still works. Check that the mod manager installed `Data\F4SE\Plugins\NODE\NODEAtlas.exe` and that Windows can write to `%LOCALAPPDATA%\NODE\Satellite`. The completed cache takes about 106 MiB per region, or 319 MiB for all three.
+- **Satellite unavailable?** The Classic map still works. Check that the mod manager installed `Data\F4SE\Plugins\NODE\NODEAtlas.exe` and that Windows can write to `Data\F4SE\NODE\SatelliteMap`. The completed cache takes about 106 MiB per region, or 319 MiB for all three.
 - **Sim Settlements 2 details are missing:** check that `NODE.esp`, Workshop Framework and Sim Settlements 2 are enabled, and that they match your game version.
 - **Hitching on a large save:** turn on **Reduce animations**, or choose a slower **Update speed** under **Settings → Scans & Performance**.
 
