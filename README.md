@@ -79,7 +79,7 @@ One settlement, in full.
 **Settler profile.** Select a resident to see their details and manage assignments.
 
 - **Info** shows the settler's type, settlement, role, bed and home. A warning highlights a missing bed or home.
-- **S.P.E.C.I.A.L.** shows each stat and highlights Skilled (5+) and Gifted (8+) ranks.
+- **S.P.E.C.I.A.L.** shows each stat and highlights Skilled (5+), Gifted (8+) and Savant (10) ranks.
 - **Home**, **Job** and **Hobby** show the current assignments. Use **Open plot** to inspect a building or **Assign** to choose a plot. The list includes the building class, level, occupancy and owner.
 - Under **Flags**, toggle **Commandable**, **Allow Move**, **Allow Caravan** or **Keep off supply lines**.
 - Unassign a bed, job or hobby, bring the settler to you with **Move to Player**, or **Transfer** them to another settlement. A transfer requires **Allow Move**. Select a destination and confirm to start the move.
@@ -91,7 +91,7 @@ One settlement, in full.
 - If the current stage has no usable model, NODE tries another stage and labels it. The rest of the profile stays available even when no model can be shown.
 - Select an occupant to open their settler profile. **Back to plot** returns to the building. If you started in a settler's profile, use **Back to settler** to return there.
 - Check the building's occupants, progress, power, operating costs, benefits and penalties.
-- **Assign / Reassign** lists settlers by name alongside their current jobs and S.P.E.C.I.A.L. stats. If the plot is full, choose which occupant to replace.
+- **Assign / Reassign** lists the best fit for the plot first, then by name, alongside each settler's current job and S.P.E.C.I.A.L. stats. If the plot is full, choose which occupant to replace.
 - Set the **Upgrade mode**, refresh the plot, or open Sim Settlements 2's own plot menu or building plan selector.
 
 ### 🗺️ Network Map
@@ -99,7 +99,7 @@ One settlement, in full.
 Your settlements on the world map, with their population, status and supply lines.
 
 - Choose **Satellite** or **Classic** under **Settings → Network Map → Map style**. Satellite is the default.
-- After you load a save or start a new game, NODE builds missing satellite maps in the background from the installed game files. The **Classic** map stays usable with a progress bar until each region is ready.
+- NODE starts building missing satellite maps as soon as Fallout 4 reaches the main menu, in the background and from the installed game files. The **Classic** map stays usable with a progress bar until each region is ready.
 - Each Fallout 4 installation builds its own maps and reuses them across saves and game sessions. The terrain is fixed, so buildings you place in a save won't appear in the imagery. Settlement markers, population and supply lines still update as you play.
 - Far Harbor and Nuka-World appear after you visit them with the corresponding DLC installed.
 - Select a settlement to see its tags, resources and provisioners. Pin, change or remove a line, assign a provisioner, connect an isolated settlement or choose a capital.
@@ -128,9 +128,9 @@ Your settlements on the world map, with their population, status and supply line
 ### ⚙️ Settings
 
 - Press **Home** to open NODE and **Esc** to close it. Change the key or set a hold time under **Settings → General**. If another mod takes the key, hold **N** for 3 seconds.
-- Under **Settings → Interface**, choose a color theme, drag the scale slider or enter a percentage, and adjust the background logo, scan lines and status indicator. **Festive animations** controls seasonal effects based on the PC's local date. **Reduce animations** limits motion across the dashboard.
+- Under **Settings → Interface**, choose a color theme, drag the scale slider or enter a percentage, and adjust the **terminal screen effect**, background logo, scan lines and status indicator. **Festive animations** controls seasonal effects based on the PC's local date. **Reduce animations** limits motion across the dashboard.
 
-- **Notifications**: alerts on the status pill, an **Alerts** drawer with recent events, and an on-screen ticker while the dashboard is closed. They cover new settlements, city levels and leaders, plot construction and upgrades, supply lines, attacks and lost settlements, and settlers. Each type can be switched off.
+- **Notifications**: messages on the status pill, a **Notifications** panel with recent events tagged by settlement, and an on-screen ticker while the dashboard is closed. They cover new and lost settlements, city levels, leaders, very low happiness, settler deaths, plot construction and improvements, supply lines, scans, attacks, and settlers. Each group can be switched off.
 - **Network Map** and **Settlers** options for supply lines and renaming.
 - **Scans & Performance**: **Update speed**, **Pause scans**, and extra timing options.
 - **Export Data**: **Export now** or **Auto-export on save** writes settlements, settlers, plots and supply lines to JSON and CSV under `Documents/My Games/Fallout4/NODE/export`.

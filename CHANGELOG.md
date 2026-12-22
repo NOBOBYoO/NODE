@@ -1,23 +1,40 @@
 # Changelog
 
-## [0.11.0] - 2026-12-21
+## [0.11.0] - 2026-12-22
 
 ### ✨ Additions
 
 - Added **Satellite** maps for the Commonwealth, Far Harbor and Nuka-World. NODE builds each map once in the background and shows the **Classic** map with a progress bar until it’s ready.
+- Added notifications for lost settlements, very low happiness, settler deaths and settlers moving in from another settlement.
+- Added a **Terminal screen** effect inspired by Fallout 4's terminals, with curved glass, a soft glow, darker edges and a slow refresh line. It can be turned off under **Settings → Interface**, where each effect also has its own switch.
 
 ### 🔄 Changes
 
 - Rebuilt NODE’s entire interface in **RmlUi**, improving overall performance and responsiveness. Settler stat changes, assignments and transfers are now significantly faster.
 - Improved the seasonal animations and Easter eggs.
+- Settlement updates now start as soon as a save loads, instead of waiting for the first key press.
+- Redesigned **Alerts** as **Notifications**. The new panel tags every entry with its settlement, and opening it marks everything as read.
+- Redesigned the settlement tag guide on the map. Its tags now match the ones in the settlement info box.
+- Supply lines managed by Logistics Station 2 now show a shorter **ILS2** tag, and the notice below them is gone.
+- The buttons in the map's settlement info box are now all the same size.
+- **Plot Profile** now shows only the plot's type, class and state as tags. The skin is now listed in the building plan info.
 
 ### 🗑️ Removals
 
-- **PrismaUI F4** is no longer a hard requirement for NODE.
+- NODE no longer uses **PrismaUI F4**. It can be uninstalled if no other mod needs it. NODE no longer appears in the PrismaUI dock.
+
+### 🛠️ Fixes
+
+- Fixed missing notifications for some attacks, including those added by the DLCs.
+- Fixed finished plots and upgrades sometimes being reported twice.
+- Fixed settlers being reported as unassigned while changing jobs.
 
 ### 🌿 Quality of Life
 
 - In **Plot Profile**, grab and drag the **Model Preview** to rotate the building. Automatic rotation resumes on release.
+- Plot notifications now have an **Open plot** button that opens the plot's profile.
+- The **Population** list now shows building class icons next to plot names, and long names are no longer cut off.
+- **Interface scale** can now be typed as a percentage, and a **Default** button resets it.
 
 ## [0.10.2] - 2026-12-13
 
